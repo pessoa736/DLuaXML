@@ -8,18 +8,6 @@
 
 
 
----@class DSLX_Main_Module
----
---- @field parser DSLX_Parser_Module
---- @field runtime DSLX_Runtime_Module
---- @field import DSLX_Import_Module
---- @field compile DSLX_Compile_Module
----
---- @field _LICENSE "MIT License"
---- @field _DESCRIPTION "Main DSLX"
---- @field _AUTOR "Davi/Pessoa736"
---- 
---- 
 local dslx <const> = {
     parser = require("dslx.parser"),
     compile = require("dslx.compile"),
@@ -30,11 +18,11 @@ local dslx <const> = {
     _DESCRIPTION = "Main DSLX",
     _LICENSE = "MIT License"
 }
+---@cast dslx +DSLX_Main_Module
 
 
 
---- @param element_func fun(element_data: DSLX_AST_Node):any
---- @return boolean, string?, number?
+---@type DSLX_IsElement_function
 _G.is_element = function (element_func)
     if type(element_func) ~= "function" then return false, "o elemento precisa ser uma função." end
 

@@ -1,0 +1,73 @@
+---@meta
+
+---@alias DSLX_Parser_Know_Nodes
+---| "lua"
+---| "script"
+---| "props"
+---| "element_prop"
+---| "full_element"
+---| "element_self_close"
+---| "file"
+--- nome dos nodes conhecidos
+
+
+---@alias DSLX_Parser_Know_Patterns
+---| DSLX_Parser_Know_Nodes
+---| "children"
+---| "element_props"
+---| "space"
+---| "spaces"
+---| "q_any"
+---| "chars"
+---| "str"
+---| "block"
+---| "element_name"
+---| "prop_name"
+---| "open_element"
+---| "childrens"
+---| "close_element"
+---| "Element_parser"
+---| "lua_code"
+---| "File_parser"
+--- nome dos padrões conhecidos
+
+
+--- nodes AST de informação do codigo
+---@class DSLX_AST_Node
+---@field node_type DSLX_Parser_Know_Nodes tipo do node
+---@field children table<string|number, DSLX_AST_Node|string|nil>|nil sua decendecia
+---@field content string|nil conteudo
+---@field element string|nil nome do elemento
+---@field props   table<string, DSLX_AST_Node>|nil seus paramentros
+---@field self_close boolean|nil
+
+
+--- Modulo que analiza e transforma codigo dslx em Nodes AST
+---@class (exact) DSLX_Parser_Module
+---
+--- @operator call(string):DSLX_AST_Node ja faz a chamada da função parser
+--- @field parser_principal string? qual regra/padrão (pattern) é o parser principal
+--- @field patterns table<DSLX_Parser_Know_Patterns|string, lpeg_C_object> banco de paterns
+--- @field lpeg lpeg lpeg ja importado para modificações nos patterns caso necessario
+---
+--- @field parser 
+--- | fun(self:DSLX_Parser_Module, code: string):DSLX_AST_Node 
+--- 
+--- 
+--- @field SetPattern 
+--- | fun(self:DSLX_Parser_Module, name: DSLX_Parser_Know_Patterns|string, pattern: lpeg_C_object)
+--- 
+--- @field GetPattern 
+--- | fun(self:DSLX_Parser_Module, name: DSLX_Parser_Know_Patterns|string):lpeg_C_object
+--- 
+--- @field SetParserPrincipal 
+--- | fun(self: DSLX_Parser_Module, name: DSLX_Parser_Know_Patterns|string)
+--- 
+--- @field match 
+--- | fun(self: DSLX_Parser_Module, code: string): any?
+---
+--- @field _LICENSE "MIT License" licensa: MIT License
+--- @field _DESCRIPTION "parser of DSLX" descrição: parser do DSLX
+--- @field _AUTOR "Davi/Pessoa736" autor: Davi/Pessoa736
+---
+---

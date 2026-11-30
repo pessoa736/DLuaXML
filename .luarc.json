@@ -3,13 +3,26 @@
   "runtime": {
     "version": "Lua 5.4"
   },
+  "completion.callSnippet": "Replace",
   "workspace": {
-    "checkThirdParty": "Disable",
+    "checkThirdParty": true,
     "library": [
-      "dslx",
-      "/data/data/com.termux/files/home/.luarocks/share/lua/5.5",
-      "/data/data/com.termux/files/home/.luarocks/lib/lua/5.5",
-      "/data/data/com.termux/files/home/Documemts/DLuaXML/lua_modules/share/lua/5.5"
+      "library/"
     ]
-  }
+  },
+  "diagnostics.disable": [
+    "need-check-nil", 
+    "duplicate-set-field", 
+    "duplicate-doc-field", 
+    "duplicate-doc-alias", 
+    "duplicate-doc-param"
+  ],
+  "diagnostics.enable": [
+    "spell-check"
+  ],
+  "diagnostics.globals": [
+    "pandoc",
+    "FORMAT",
+    "PANDOC_VERSION"
+  ]
 }

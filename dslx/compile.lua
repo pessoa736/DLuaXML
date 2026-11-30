@@ -3,9 +3,6 @@
 
 
 
----@diagnostic disable: need-check-nil, duplicate-set-field, duplicate-doc-field, duplicate-doc-alias, duplicate-doc-param
-
-
 
 
 -- imports
@@ -15,32 +12,6 @@ local readFile = require "dslx.readFile"
 local inspect = require "inspect"
 
 
-
-
-
----@class DSLX_Compile_Config
----@field asfile boolean|nil
----@field tofile boolean|nil
----@field output_relative_actual_file boolean|nil
----@field run boolean|nil
----@field input string
----@field output_name "output"|"%s"|string|nil
----@field output_ext ".lua"|string|nil
----@field output_dir "."|string|nil
----@field relative_actual_file boolean|nil
-
----@alias DSLX_Compile_Function fun(self: DSLX_Compile_Module, config?: DSLX_Compile_Config, chunkname?: string):string|nil
-
-
----@class DSLX_Compile_Module
----@field show_compilation_info boolean
----@field compile DSLX_Compile_Function
----@field _LICENSE "MIT License"
----@field _DESCRIPTION "DSLX (lua + xml) compiler to lua"
----@field _AUTOR "Davi/Pessoa736"
----
----
----
 local M <const> = {
     show_compilation_info = false,
    
@@ -49,7 +20,7 @@ local M <const> = {
     _DESCRIPTION = "DSLX (lua + xml) compiler to lua",
     _LICENSE = "MIT License"
 }
-
+---@cast M +DSLX_Compile_Module
 
 setmetatable(M, {
      __call = function (self, ...)
@@ -58,11 +29,7 @@ setmetatable(M, {
 })
 
 
-
-
----@generic Value
----@generic Default
----@type fun(v: Value, d:Default): Value|Default
+---@type DSLX_Default_Function
 local function default(v, d) if v == nil then return d end; return v end
 
 ---@type fun(base: string, path: string): string

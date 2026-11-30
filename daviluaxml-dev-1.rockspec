@@ -1,3 +1,4 @@
+rockspec_format = "3.0"
 package = "DaviLuaXML"
 version = "dev-1"
 source = {
@@ -17,7 +18,9 @@ description = {
    homepage = "https://github.com/pessoa736/DLuaXML",
    license = "MIT"
 }
+
 dependencies = {
+   "lua >= 5.4"
    "lpeg",
    "inspect"
 }
